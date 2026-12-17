@@ -175,3 +175,9 @@ test('TDD: English CV document (cv-english.html & CV_Marselinus_Allen_Nugraha_EN
   const pdfHeader = fs.readFileSync(cvEnPdfPath).subarray(0, 5).toString('ascii');
   assert.equal(pdfHeader, '%PDF-', 'Generated English PDF must have valid %PDF- header');
 });
+
+test('All three profile highlights remain visible on phones', () => {
+  const strip = htmlContent.split('class="proof-strip"')[1].split('</section>')[0];
+  assert.equal(strip.match(/class="proof"/g)?.length, 3);
+  assert.doesNotMatch(cssContent, /\.proof:last-child\s*\{[^}]*display:\s*none\b/);
+});
